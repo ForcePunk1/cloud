@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космический вход - TENET</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Roboto:wght@400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: #000;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .space-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, #0a0a1a 0%, #000000 100%);
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .nebula {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse 1000px 800px at 15% 20%, rgba(65, 25, 120, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 900px 700px at 85% 80%, rgba(25, 10, 80, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse 1200px 900px at 50% 50%, rgba(10, 5, 40, 0.1) 0%, transparent 60%);
+            mix-blend-mode: screen;
+        }
+
+        .milky-way {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background:
+                radial-gradient(ellipse 40% 15% at 50% 50%,
+                    rgba(200, 200, 255, 0.03) 0%,
+                    rgba(150, 150, 200, 0.02) 30%,
+                    transparent 70%);
+            transform: rotate(-25deg);
+            opacity: 0.6;
+        }
+
+        .moon-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 650px;
+            height: 650px;
+            margin-left: -325px;
+            margin-top: -325px;
+            z-index: 5;
+            filter: drop-shadow(0 0 80px rgba(255, 255, 255, 0.3));
+        }
+
+        .moon {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: url('https://www.solarsystemscope.com/textures/download/2k_moon.jpg');
+            background-size: 200% 100%;
+            box-shadow:
+                inset -100px -100px 200px rgba(0, 0, 0, 0.9),
+                inset 80px 80px 150px rgba(0, 0, 0, 0.3),
+                inset -50px -50px 100px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(255, 255, 255, 0.2),
+                0 0 200px rgba(255, 255, 255, 0.1);
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle at 30% 30%,
+                transparent 0%,
+                transparent 30%,
+                rgba(0, 0, 0, 0.3) 60%,
+                rgba(0, 0, 0, 0.7) 100%
+            );
+        }
+
+        /* Анимированные элементы логотипа */
+        .logo-piece {
+            position: absolute;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0;
+        }
+
+        /* След за элементами */
+        .trail {
+            position: absolute;
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 9;
+        }
+
+        /* Ударная волна */
+        .shockwave {
+            position: absolute;
+            border: 3px solid rgba(138, 43, 226, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 8;
+        }
+
+        /* Частицы */
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9;
+        }
+
+        /* Вспышка */
+        .flash {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 11;
+        }
+
+        .login-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+            width: 340px;
+            opacity: 0;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px 22px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 16px;
+            font-family: 'Roboto', sans-serif;
+            transition: all 0.3s ease;
+            outline: none;
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .input-field:focus {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(138, 43, 226, 0.6);
+            box-shadow:
+                0 0 0 4px rgba(138, 43, 226, 0.2),
+                0 0 30px rgba(138, 43, 226, 0.4),
+                0 8px 32px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(135deg, #7c1ed9 0%, #5c0eb9 100%);
+            border: none;
+            border-radius: 14px;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow:
+                0 8px 25px rgba(124, 30, 217, 0.5),
+                0 0 40px rgba(124, 30, 217, 0.3);
+            margin-top: 10px;
+        }
+
+        .login-button:hover {
+            background: linear-gradient(135deg, #8c2ee9 0%, #6c1ec9 100%);
+            box-shadow:
+                0 12px 30px rgba(140, 46, 233, 0.6),
+                0 0 50px rgba(140, 46, 233, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .login-button:active {
+            transform: translateY(-2px);
+        }
+
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #ffffff 0%, transparent 100%);
+            width: 100px;
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="space-container" id="container">
+        <div class="milky-way"></div>
+        <div class="nebula" id="nebula"></div>
+        <div id="stars"></div>
+
+        <div class="moon-container">
+            <div class="moon" id="moon"></div>
+
+            <div class="login-area" id="loginArea">
+                <form id="loginForm">
+                    <div class="input-group">
+                        <input
+                            type="text"
+                            id="username"
+                            class="input-field"
+                            placeholder="Логин"
+                            required
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <input
+                            type="password"
+                            id="password"
+                            class="input-field"
+                            placeholder="Пароль"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="login-button">Войти</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const moon = document.getElementById('moon');
+        const loginArea = document.getElementById('loginArea');
+        const nebula = document.getElementById('nebula');
+
+        let moonRotation = 0;
+        let stars = [];
+        let shootingStars = [];
+        let particles = [];
+        let trails = [];
+        let shockwaves = [];
+
+        // ==================== ЗВЁЗДЫ ====================
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starSizes = [1, 1, 1, 1.5, 1.5, 2, 2.5, 3];
+
+            for (let i = 0; i < 500; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = starSizes[Math.floor(Math.random() * starSizes.length)];
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+
+                const starData = {
+                    element: star,
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    brightness: Math.random(),
+                    speed: 0.2 + Math.random() * 0.3,
+                    phase: Math.random() * Math.PI * 2
+                };
+
+                star.style.left = starData.x + 'px';
+                star.style.top = starData.y + 'px';
+
+                if (Math.random() > 0.7) {
+                    star.style.boxShadow = '0 0 8px rgba(255, 255, 255, 1)';
+                }
+
+                starsContainer.appendChild(star);
+                stars.push(starData);
+            }
+        }
+
+        function animateStars() {
+            stars.forEach(star => {
+                star.phase += star.speed * 0.02;
+                const brightness = 0.4 + Math.sin(star.phase) * 0.6;
+                star.element.style.opacity = brightness;
+            });
+        }
+
+        // ==================== ЛУНА ====================
+        function animateMoon() {
+            moonRotation += 0.02;
+            const bgPos = (moonRotation % 200);
+            moon.style.backgroundPosition = bgPos + '% center';
+        }
+
+        // ==================== ТУМАННОСТИ ====================
+        function animateNebula(time) {
+            const x = Math.sin(time * 0.0001) * 20;
+            const y = Math.cos(time * 0.0001) * 20;
+            const scale = 1 + Math.sin(time * 0.00005) * 0.05;
+            nebula.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+        }
+
+        // ==================== ПАДАЮЩИЕ ЗВЁЗДЫ ====================
+        function createShootingStar() {
+            const star = document.createElement('div');
+            star.className = 'shooting-star';
+
+            const startX = Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1;
+            const startY = Math.random() * window.innerHeight * 0.4;
+
+            star.style.left = startX + 'px';
+            star.style.top = startY + 'px';
+            star.style.transform = 'rotate(-45deg)';
+
+            container.appendChild(star);
+
+            const shootingData = {
+                element: star,
+                x: startX,
+                y: startY,
+                vx: -8,
+                vy: 8,
+                life: 0,
+                maxLife: 100
+            };
+
+            shootingStars.push(shootingData);
+        }
+
+        function animateShootingStars() {
+            shootingStars = shootingStars.filter(star => {
+                star.x += star.vx;
+                star.y += star.vy;
+                star.life++;
+
+                const progress = star.life / star.maxLife;
+                star.element.style.opacity = 1 - progress;
+                star.element.style.left = star.x + 'px';
+                star.element.style.top = star.y + 'px';
+
+                if (star.life >= star.maxLife) {
+                    star.element.remove();
+                    return false;
+                }
+                return true;
+            });
+        }
+
+        // ==================== ЭФФЕКТЫ ====================
+        function createParticles(x, y, count) {
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = 2 + Math.random() * 4;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.boxShadow = '0 0 8px rgba(255, 255, 255, 0.8)';
+                container.appendChild(particle);
+
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3 + Math.random() * 6;
+
+                particles.push({
+                    element: particle,
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 0,
+                    maxLife: 40 + Math.random() * 20
+                });
+            }
+        }
+
+        function createTrail(x, y, angle) {
+            const trail = document.createElement('div');
+            trail.className = 'trail';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            trail.style.transform = `rotate(${angle}deg)`;
+            container.appendChild(trail);
+
+            trails.push({
+                element: trail,
+                life: 0,
+                maxLife: 20
+            });
+        }
+
+        function createShockwave(x, y) {
+            const shockwave = document.createElement('div');
+            shockwave.className = 'shockwave';
+            shockwave.style.left = x + 'px';
+            shockwave.style.top = y + 'px';
+            shockwave.style.width = '0px';
+            shockwave.style.height = '0px';
+            shockwave.style.marginLeft = '0px';
+            shockwave.style.marginTop = '0px';
+            container.appendChild(shockwave);
+
+            shockwaves.push({
+                element: shockwave,
+                size: 0,
+                maxSize: 200,
+                life: 0,
+                maxLife: 30
+            });
+        }
+
+        function createFlash(x, y) {
+            const flash = document.createElement('div');
+            flash.className = 'flash';
+            flash.style.left = (x - 50) + 'px';
+            flash.style.top = (y - 50) + 'px';
+            flash.style.width = '100px';
+            flash.style.height = '100px';
+            flash.style.opacity = '1';
+            container.appendChild(flash);
+
+            let opacity = 1;
+            let size = 100;
+
+            function animate() {
+                opacity -= 0.05;
+                size += 10;
+
+                if (opacity > 0) {
+                    flash.style.opacity = opacity;
+                    flash.style.width = size + 'px';
+                    flash.style.height = size + 'px';
+                    flash.style.left = (x - size / 2) + 'px';
+                    flash.style.top = (y - size / 2) + 'px';
+                    requestAnimationFrame(animate);
+                } else {
+                    flash.remove();
+                }
+            }
+            animate();
+        }
+
+        function animateParticles() {
+            particles = particles.filter(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.2; // гравитация
+                p.life++;
+
+                const progress = p.life / p.maxLife;
+                p.element.style.opacity = 1 - progress;
+                p.element.style.left = p.x + 'px';
+                p.element.style.top = p.y + 'px';
+
+                if (p.life >= p.maxLife) {
+                    p.element.remove();
+                    return false;
+                }
+                return true;
+            });
+        }
+
+        function animateTrails() {
+            trails = trails.filter(t => {
+                t.life++;
+                const progress = t.life / t.maxLife;
+                t.element.style.opacity = 1 - progress;
+
+                if (t.life >= t.maxLife) {
+                    t.element.remove();
+                    return false;
+                }
+                return true;
+            });
+        }
+
+        function animateShockwaves() {
+            shockwaves = shockwaves.filter(s => {
+                s.life++;
+                const progress = s.life / s.maxLife;
+                s.size = s.maxSize * progress;
+
+                s.element.style.width = s.size + 'px';
+                s.element.style.height = s.size + 'px';
+                s.element.style.marginLeft = (-s.size / 2) + 'px';
+                s.element.style.marginTop = (-s.size / 2) + 'px';
+                s.element.style.opacity = 1 - progress;
+
+                if (s.life >= s.maxLife) {
+                    s.element.remove();
+                    return false;
+                }
+                return true;
+            });
+        }
+
+        // ==================== ЭПИЧНАЯ АНИМАЦИЯ ЛОГОТИПА ====================
+        function animateLogoEpic() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2 - 360;
+
+            // Создаём 5 частей логотипа, прилетающих с разных сторон
+            const pieces = [
+                {
+                    startX: -200,
+                    startY: -200,
+                    delay: 0,
+                    rotation: 720,
+                    color: '#FF00FF'
+                },
+                {
+                    startX: window.innerWidth + 200,
+                    startY: -300,
+                    delay: 200,
+                    rotation: -540,
+                    color: '#00FFFF'
+                },
+                {
+                    startX: -300,
+                    startY: window.innerHeight + 200,
+                    delay: 400,
+                    rotation: 900,
+                    color: '#FFFF00'
+                },
+                {
+                    startX: window.innerWidth + 300,
+                    startY: window.innerHeight / 2,
+                    delay: 600,
+                    rotation: -720,
+                    color: '#FF0099'
+                },
+                {
+                    startX: window.innerWidth / 2,
+                    startY: -400,
+                    delay: 800,
+                    rotation: 1080,
+                    color: '#00FF99'
+                }
+            ];
+
+            let completedPieces = 0;
+
+            pieces.forEach((piece, index) => {
+                setTimeout(() => {
+                    const duration = 1500;
+                    const startTime = Date.now();
+
+                    const dx = centerX - piece.startX;
+                    const dy = centerY - piece.startY;
+                    const angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+
+                    function animate() {
+                        const elapsed = Date.now() - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 4);
+
+                        const currentX = piece.startX + dx * eased;
+                        const currentY = piece.startY + dy * eased;
+                        const currentRotation = piece.rotation * (1 - eased);
+
+                        // Создаём след
+                        if (progress < 0.95 && Math.random() > 0.5) {
+                            createTrail(currentX, currentY, angle);
+                            if (Math.random() > 0.8) {
+                                createParticles(currentX, currentY, 2);
+                            }
+                        }
+
+                        if (progress < 1) {
+                            requestAnimationFrame(animate);
+                        } else {
+                            // Прибытие!
+                            createFlash(centerX, centerY);
+                            createShockwave(centerX, centerY);
+                            createParticles(centerX, centerY, 30);
+
+                            completedPieces++;
+
+                            // Когда все части собрались - показываем логотип
+                            if (completedPieces === pieces.length) {
+                                setTimeout(() => {
+                                    showFinalLogo();
+                                }, 500);
+                            }
+                        }
+                    }
+
+                    animate();
+                }, piece.delay);
+            });
+        }
+
+        function showFinalLogo() {
+            const logo = document.createElement('img');
+            logo.src = 'assets/img/logo-tenet.svg';
+            logo.style.position = 'absolute';
+            logo.style.top = '50%';
+            logo.style.left = '50%';
+            logo.style.transform = 'translate(-50%, -360px) scale(0)';
+            logo.style.width = '240px';
+            logo.style.zIndex = '10';
+            logo.style.filter = 'drop-shadow(0 0 30px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.4))';
+            container.appendChild(logo);
+
+            // Финальная ударная волна
+            createShockwave(window.innerWidth / 2, window.innerHeight / 2 - 360);
+            createParticles(window.innerWidth / 2, window.innerHeight / 2 - 360, 50);
+
+            let scale = 0;
+            function animate() {
+                scale += 0.03;
+
+                if (scale < 1) {
+                    logo.style.transform = `translate(-50%, -360px) scale(${scale})`;
+                    requestAnimationFrame(animate);
+                } else {
+                    logo.style.transform = 'translate(-50%, -360px) scale(1)';
+                }
+            }
+            animate();
+        }
+
+        // ==================== ФОРМА ====================
+        function fadeInForm() {
+            let opacity = 0;
+            let scale = 0.9;
+
+            function animate() {
+                opacity += 0.02;
+                scale += 0.002;
+
+                if (opacity < 1) {
+                    loginArea.style.opacity = opacity;
+                    loginArea.style.transform = `translate(-50%, -50%) scale(${scale})`;
+                    requestAnimationFrame(animate);
+                } else {
+                    loginArea.style.opacity = 1;
+                    loginArea.style.transform = 'translate(-50%, -50%) scale(1)';
+                }
+            }
+
+            setTimeout(animate, 3500);
+        }
+
+        // ==================== ГЛАВНЫЙ ЦИКЛ ====================
+        let lastTime = 0;
+        let shootingStarTimer = 0;
+
+        function animate(time) {
+            const deltaTime = time - lastTime;
+            lastTime = time;
+
+            animateStars();
+            animateMoon();
+            animateNebula(time);
+            animateShootingStars();
+            animateParticles();
+            animateTrails();
+            animateShockwaves();
+
+            shootingStarTimer += deltaTime;
+            if (shootingStarTimer > 6000 && Math.random() > 0.5) {
+                createShootingStar();
+                shootingStarTimer = 0;
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+        function init() {
+            createStars();
+
+            setTimeout(() => {
+                animateLogoEpic();
+            }, 500);
+
+            fadeInForm();
+
+            setTimeout(createShootingStar, 3000);
+            setTimeout(createShootingStar, 7000);
+
+            requestAnimationFrame(animate);
+        }
+
+        // ==================== ФОРМА ====================
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const button = document.querySelector('.login-button');
+            button.textContent = 'ЗАГРУЗКА...';
+            button.style.background = 'linear-gradient(135deg, #5c0eb9 0%, #3c0e89 100%)';
+
+            setTimeout(() => {
+                button.textContent = 'ВОЙТИ';
+                button.style.background = 'linear-gradient(135deg, #7c1ed9 0%, #5c0eb9 100%)';
+                alert('Добро пожаловать, ' + username + '!');
+            }, 1500);
+        });
+
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>

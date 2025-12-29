@@ -1,0 +1,50 @@
+<svg width="800" height="200" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#e0e0e0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Letter T -->
+  <g id="letter-t-1">
+    <rect x="40" y="20" width="120" height="25" fill="url(#textGradient)" filter="url(#glow)"/>
+    <rect x="85" y="45" width="30" height="135" fill="url(#textGradient)" filter="url(#glow)"/>
+  </g>
+
+  <!-- Letter E -->
+  <g id="letter-e">
+    <rect x="200" y="20" width="30" height="160" fill="url(#textGradient)" filter="url(#glow)"/>
+    <rect x="200" y="20" width="100" height="25" fill="url(#textGradient)" filter="url(#glow)"/>
+    <rect x="200" y="87.5" width="90" height="25" fill="url(#textGradient)" filter="url(#glow)"/>
+    <rect x="200" y="155" width="100" height="25" fill="url(#textGradient)" filter="url(#glow)"/>
+  </g>
+
+  <!-- Letter N -->
+  <g id="letter-n">
+    <rect x="340" y="20" width="30" height="160" fill="url(#textGradient)" filter="url(#glow)"/>
+    <polygon points="370,20 400,20 490,140 490,20 520,20 520,180 490,180 400,60 400,180 370,180" fill="url(#textGradient)" filter="url(#glow)"/>
+  </g>
+
+  <!-- Letter E (second) -->
+  <g id="letter-e-2">
+    <rect x="560" y="20" width="30" height="160" fill="url(#textGradient)" filter="url(#glow)"/>
+    <rect x="560" y="20" width="100" height="25" fill="url(#textGradient)" filter="url(#glow)"/>
+    <rect x="560" y="87.5" width="90" height="25" fill="url(#textGradient)" filter="url(#glow)"/>
+    <rect x="560" y="155" width="100" height="25" fill="url(#textGradient)" filter="url(#glow)"/>
+  </g>
+
+  <!-- Letter T (second) -->
+  <g id="letter-t-2">
+    <rect x="700" y="20" width="60" height="25" fill="url(#textGradient)" filter="url(#glow)"/>
+    <rect x="715" y="45" width="30" height="135" fill="url(#textGradient)" filter="url(#glow)"/>
+  </g>
+</svg>
